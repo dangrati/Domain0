@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DomainO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="home-button" onclick="showDashboard()">
+            <img src="{{ url_for('static', filename='icons/domaino-icon.png') }}" alt="DomainO Icon" class="logo-icon">
+            <h1>DomainO</h1>
+        </div>
+
+        <div class="nav-buttons">
+            <button onclick="showLANScanner()">LAN Scanner</button>
+            <button onclick="showSpeedPanel()">Speed Test</button>
+        </div>
+
+        <form action="/iplookup" method="GET" class="ip-search-form">
+            <input type="text" name="ip" placeholder="Search IP..." required>
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+    </div>
+
+    {% if ip_info %}
+    <div class="ip-lookup-result">
+        <h2>IP Lookup Result</h2>
+        <p><strong>IP:</strong> {{ ip_info.ip }}</p>
+        <p><strong>Country:</strong> {{ ip_info.country }}</p>
+        <p><strong>Organization:</strong> {{ ip_info.org }}</p>
+        <p><strong>Suspicious:</strong> {{ 'Yes' if ip_info.suspicious else 'No' }}</p>
+        <p><strong>Abuse Score:</strong> {{ ip_info.abuseScore }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Public IP -->
+    <div class="public-ip-box">
+        Your Public IP: <span id="publicIP">Loading...</span>
+    </div>
+
+    <!-- LAN Scanner Panel -->
+    <div id="lanScannerPanel" class="lan-scanner-panel" style="display: none;">
+        <h2>LAN Scanner</h2>
+        <button onclick="performLANScan()">Scan LAN</button>
+        <div id="lanScanResult"></div>
+    </div>
+
+    <!-- Speed & Ping Panel -->
+    <div id="speedPanel" class="lan-scanner-panel" style="display: none;">
+        <h2>Speed & Ping Test</h2>
+        <div class="speed-test-container">
+            <button onclick="runSpeedTest()">Start Test</button>
+
+            <div id="speedLoading" class="speed-loading">
+                <div class="circle-spinner"></div>
+                <div class="loading-text">Testing...</div>
+            </div>
+
+            <div><strong>Download:</strong> <span id="downloadSpeed">-</span> Mbps</div>
+            <div><strong>Upload:</strong> <span id="uploadSpeed">-</span> Mbps</div>
+            <div><strong>Ping:</strong> <span id="pingSpeed">-</span> ms</div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <div class="chart-row">
+            <div class="chart-box">
+                <h2>Traffic Over Time</h2>
+                <canvas id="trafficChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h2>Protocol Statistics</h2>
+                <canvas id="protocolChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Packet Table -->
+        <div class="table-container">
+            <table id="packetTable">
+                <thead>
+                    <tr><th>Source</th><th>Destination</th><th>Protocol</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- IP Summary Table -->
+        <div id="ipSummary" class="ip-summary-container">
+            <h2 class="sticky-heading">IP Traffic Summary</h2>
+            <table class="ip-summary-table">
+                <thead>
+                    <tr><th>IP</th><th>Bytes In</th><th>Bytes Out</th><th>Device</th></tr>
+                </thead>
+                <tbody id="ipSummaryBody">
+                    <!-- Rows inserted via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Controls -->
+        <div>
+            <button onclick="startCapture()">Start</button>
+            <button onclick="stopCapture()">Stop</button>
+            <button onclick="clearLogs()">Clear</button>
+            <button onclick="downloadLogs()">Download Logs</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>
+</html>

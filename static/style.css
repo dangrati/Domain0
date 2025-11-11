@@ -1,0 +1,325 @@
+/* === Theme Variables === */
+:root {
+    --theme-blue: #3498db;
+    --theme-blue-dark: #2980b9;
+    --light-bg: #f7f9fc;
+    --text-color: #333;
+    --white: #ffffff;
+    --shadow: 0 0 6px rgba(0, 0, 0, 0.05);
+}
+
+/* === Base Layout === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    padding: 30px;
+    margin: 0;
+}
+
+/* === Header === */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px 20px;
+    background-color: var(--theme-blue);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.home-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.home-button:hover {
+    opacity: 0.85;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.2));
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* === Navigation Buttons === */
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-buttons button {
+    background-color: #00b894;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.nav-buttons button:hover {
+    background-color: #00997d;
+}
+
+/* === IP Search Form === */
+.ip-search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ip-search-form input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 180px;
+}
+
+.search-button {
+    padding: 8px 14px;
+    background: linear-gradient(to right, #3498db, #2980b9);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-button:hover {
+    background: linear-gradient(to right, #2980b9, #1c5c8a);
+}
+
+/* === IP Lookup Result === */
+.ip-lookup-result {
+    margin-top: 20px;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* === Public IP Box === */
+.public-ip-box {
+    background-color: #ecf0f1;
+    padding: 12px 20px;
+    margin: 20px auto;
+    font-size: 16px;
+    max-width: 300px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+/* === Charts === */
+.chart-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.chart-box {
+    flex: 1 1 45%;
+    min-width: 300px;
+    max-width: 600px;
+}
+
+.chart-box canvas {
+    max-width: 100%;
+    margin: 0 auto;
+    display: block;
+    background: var(--white);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    padding: 10px;
+}
+
+/* === Table Container === */
+.table-container {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    margin-bottom: 30px;
+    background-color: var(--white);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+/* === Table Styling === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+}
+
+table thead th {
+    position: sticky;
+    top: 0;
+    background-color: var(--theme-blue);
+    color: var(--white);
+    z-index: 2;
+}
+
+table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+table tbody tr.suspicious {
+    background-color: #ffe6e6;
+    color: red;
+    font-weight: bold;
+}
+
+/* === IP Summary === */
+.ip-summary-container {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    background-color: var(--white);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.sticky-heading {
+    position: sticky;
+    top: 0;
+    background-color: var(--white);
+    z-index: 5;
+    padding: 12px;
+    margin: 0;
+    text-align: center;
+    font-size: 18px;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* === General Buttons === */
+button {
+    padding: 10px 20px;
+    margin: 5px 10px 5px 0;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: var(--theme-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--theme-blue-dark);
+}
+
+/* === Speed Test / Ping Results === */
+#speedResult,
+#pingResult {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* === LAN Scanner Panel === */
+.lan-scanner-panel {
+    display: none;
+    text-align: center;
+    margin: 40px auto;
+}
+
+.lan-scanner-panel button {
+    background-color: var(--theme-blue);
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    margin-top: 10px;
+}
+
+.lan-scanner-panel button:hover {
+    background-color: var(--theme-blue-dark);
+}
+
+#lanScanResult {
+    margin-top: 20px;
+}
+
+/* === Speed Test Panel === */
+.speed-test-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.speed-loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.circle-spinner {
+    width: 80px;
+    height: 80px;
+    border: 10px solid #e0e0e0;
+    border-top: 10px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #2980b9;
+}
+
+.speed-results {
+    display: none;
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.speed-results div {
+    margin: 6px 0;
+}
